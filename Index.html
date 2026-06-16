@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missão: Me Conquistar ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ff9ecb,#ffd6e7);
+    overflow:hidden;
+}
+
+h1{
+    text-align:center;
+    color:white;
+}
+
+#game{
+    width:100vw;
+    height:85vh;
+    position:relative;
+}
+
+#inicio{
+    position:absolute;
+    left:30px;
+    top:50%;
+    font-size:60px;
+}
+
+#fim{
+    position:absolute;
+    right:30px;
+    top:50%;
+    font-size:70px;
+}
+
+#coracao{
+    position:absolute;
+    left:30px;
+    top:50%;
+    font-size:60px;
+    cursor:grab;
+    user-select:none;
+}
+
+.obstaculo{
+    position:absolute;
+    background:#ff4d6d;
+    border-radius:20px;
+}
+
+#msgFinal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:linear-gradient(45deg,red,orange,yellow,green,blue,purple);
+    background-size:400% 400%;
+    animation:rainbow 5s infinite;
+    color:white;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+@keyframes rainbow{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+</style>
+</head>
+<body>
+
+<h1>❤️ Arraste o coração até o final ❤️</h1>
+
+<div id="game">
+
+<div id="inicio">🏠</div>
+<div id="fim">🏁</div>
+
+<div id="coracao">❤️</div>
+
+<div class="obstaculo" style="left:200px;top:50px;width:30px;height:250px;"></div>
+<div class="obstaculo" style="left:350px;top:250px;width:30px;height:250px;"></div>
+<div class="obstaculo" style="left:500px;top:50px;width:30px;height:250px;"></div>
+<div class="obstaculo" style="left:650px;top:250px;width:30px;height:250px;"></div>
+
+</div>
+
+<div id="msgFinal">
+    <h1 style="font-size:60px;">🎉 PARABÉNS 🎉</h1>
+    <h2>Você completou a missão!</h2>
+    <h1>❤️ Você me ganhou como namorado ❤️</h1>
+    <h2>Agora não tem reembolso 😎</h2>
+</div>
+
+<script>
+
+const coracao = document.getElementById("coracao");
+const fim = document.getElementById("fim");
+
+let segurando = false;
+
+coracao.addEventListener("mousedown",()=>{
+    segurando=true;
+});
+
+document.addEventListener("mouseup",()=>{
+    segurando=false;
+});
+
+document.addEventListener("mousemove",(e)=>{
+
+    if(!segurando) return;
+
+    coracao.style.left=(e.clientX-30)+"px";
+    coracao.style.top=(e.clientY-30)+"px";
+
+    const c = coracao.getBoundingClientRect();
+    const f = fim.getBoundingClientRect();
+
+    if(
+        c.right > f.left &&
+        c.left < f.right &&
+        c.bottom > f.top &&
+        c.top < f.bottom
+    ){
+        document.getElementById("msgFinal").style.display="flex";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
